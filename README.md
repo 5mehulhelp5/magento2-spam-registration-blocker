@@ -149,6 +149,8 @@ M-Connect Media builds and maintains Magento 2 stores and extensions. If fake ac
 - [Magento support services](https://www.mconnectmedia.com/magento-support-services)
 - [Contact us](https://www.mconnectmedia.com/contact)
 
+Need sign-up rules this module doesn't have, such as manual approval for trade accounts? Our [Magento module development](https://www.mconnectmedia.com/magento-module-development) team builds them.
+
 ## More free extensions from M-Connect Media
 
 - Payflow Guard: [GitHub](https://github.com/mcsventures/magento2-payflow-guard), [product page](https://www.mconnectmedia.com/magento-2-payflow-guard.html)
