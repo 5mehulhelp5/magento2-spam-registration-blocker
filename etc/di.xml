@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Mconnect\SpamRegistrationBlocker\Logger\Handler" type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/spam_registration_blocker.log</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Mconnect\SpamRegistrationBlocker\Logger" type="Magento\Framework\Logger\Monolog">
+        <arguments>
+            <argument name="name" xsi:type="string">spam_registration_blocker</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="file" xsi:type="object">Mconnect\SpamRegistrationBlocker\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Mconnect\SpamRegistrationBlocker\Model\Guard">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\SpamRegistrationBlocker\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\SpamRegistrationBlocker\Console\Command\ListSuspects">
+        <arguments>
+            <argument name="resource" xsi:type="object">Magento\Framework\App\ResourceConnection\Proxy</argument>
+            <argument name="domainList" xsi:type="object">Mconnect\SpamRegistrationBlocker\Model\DomainList\Proxy</argument>
+            <argument name="guard" xsi:type="object">Mconnect\SpamRegistrationBlocker\Model\Guard\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="mconnect_spam_list" xsi:type="object">Mconnect\SpamRegistrationBlocker\Console\Command\ListSuspects</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

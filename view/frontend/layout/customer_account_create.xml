@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+The block is cacheable="false" so the signed timestamp is fresh on every page view.
+ifconfig removes the block (and with it the cacheable="false" flag) when the module is switched off,
+so a disabled module leaves the page exactly as before.
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="form.additional.info">
+            <block class="Magento\Framework\View\Element\Template"
+                   name="mconnect.spam.registration.blocker.fields"
+                   template="Mconnect_SpamRegistrationBlocker::form_fields.phtml"
+                   ifconfig="mconnect_spam_registration_blocker/general/enabled"
+                   cacheable="false">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Mconnect\SpamRegistrationBlocker\ViewModel\FormFields</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

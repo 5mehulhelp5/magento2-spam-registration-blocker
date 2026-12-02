@@ -1,0 +1,15 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Mconnect\SpamRegistrationBlocker\ViewModel\FormFields $viewModel */
+$viewModel = $block->getData('view_model');
+?>
+<?php if ($viewModel->isHoneypotEnabled()): ?>
+<div style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+    <label for="mcsrb-website"><?= $escaper->escapeHtml(__('Leave this field empty')) ?></label>
+    <input type="text" id="mcsrb-website" name="<?= $escaper->escapeHtmlAttr($viewModel->getHoneypotName()) ?>" value="" autocomplete="off" tabindex="-1">
+</div>
+<?php endif; ?>
+<?php if ($viewModel->isTimerEnabled()): ?>
+<input type="hidden" name="<?= $escaper->escapeHtmlAttr($viewModel->getTokenName()) ?>" value="<?= $escaper->escapeHtmlAttr($viewModel->getToken()) ?>">
+<?php endif; ?>

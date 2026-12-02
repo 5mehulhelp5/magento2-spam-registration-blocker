@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <mconnect_spam_registration_blocker>
+            <general>
+                <enabled>1</enabled>
+            </general>
+            <honeypot>
+                <enabled>1</enabled>
+            </honeypot>
+            <timer>
+                <enabled>1</enabled>
+                <min_seconds>3</min_seconds>
+            </timer>
+            <disposable>
+                <enabled>1</enabled>
+                <extra_domains></extra_domains>
+                <allow_domains></allow_domains>
+            </disposable>
+            <rate>
+                <enabled>1</enabled>
+                <limit>5</limit>
+                <window_minutes>60</window_minutes>
+            </rate>
+            <names>
+                <block_urls>1</block_urls>
+            </names>
+        </mconnect_spam_registration_blocker>
+    </default>
+</config>
