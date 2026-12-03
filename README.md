@@ -77,6 +77,34 @@ The CLI report uses the settings of the default store view for the extra and all
 | PHP | 7.4 or later (any version your Magento release supports) |
 | Modules | `Magento_Customer`, `Magento_CustomerGraphQl` |
 
+<!-- mcm-screenshots:start -->
+## Video guide
+
+[![Spam Registration Blocker for Magento 2 video guide](docs/guide-poster.jpg)](docs/guide.mp4)
+
+Click the image to watch the video guide (MP4).
+
+## Screenshots
+
+![Spam Registration Blocker for Magento 2: A sign-up with a throwaway email is refused](docs/signup-refused.png)
+*A sign-up with a throwaway email is refused* Someone tried to register with a mailinator.com address. The account was not created and the form shows a plain error that does not tell a bot which check it failed.
+
+![Spam Registration Blocker for Magento 2: Hidden checks on the registration form](docs/form-fields.png)
+*Hidden checks on the registration form* The form gets a hidden field that people never see and a signed timestamp. Bots that fill every field, or post the form within 3 seconds, are refused.
+
+![Spam Registration Blocker for Magento 2: Every refused sign-up is logged](docs/blocked-log.png)
+*Every refused sign-up is logged* Each refusal is written to var/log/spam_registration_blocker.log with the reason, the channel, the IP address and the email domain, but not the full email address.
+
+![Spam Registration Blocker for Magento 2: Find spam accounts that signed up before](docs/suspect-list.png)
+*Find spam accounts that signed up before* bin/magento mconnect:spam:list lists recent customers with a disposable email domain or a link in the name and no orders. It only reports, so you decide what to delete.
+
+![Spam Registration Blocker for Magento 2: Settings](docs/settings.png)
+*Settings* Each check has its own switch: hidden field, form timer, disposable domains with your own block and allow lists, accounts per IP address, and links in names.
+
+![Spam Registration Blocker for Magento 2, step by step](docs/flow.gif)
+
+<!-- mcm-screenshots:end -->
+
 ## Install with Composer
 
 ```bash
