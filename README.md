@@ -184,6 +184,8 @@ Need sign-up rules this module doesn't have, such as manual approval for trade a
 - Payflow Guard: [GitHub](https://github.com/mcsventures/magento2-payflow-guard), [product page](https://www.mconnectmedia.com/magento-2-payflow-guard.html)
 - Store Health Check: [GitHub](https://github.com/mcsventures/magento2-store-health-check), [product page](https://www.mconnectmedia.com/magento-2-store-health-check.html)
 
+- Admin Login Alert: [GitHub](https://github.com/mcsventures/magento2-admin-login-alert) | [Product page](https://www.mconnectmedia.com/magento-2-admin-login-alert.html)
+
 All our Magento 2 extensions: https://www.mconnectmedia.com/magento-2-extensions.html
 
 ## License
